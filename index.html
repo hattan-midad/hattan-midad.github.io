@@ -82,7 +82,7 @@ nav .ni.on svg{stroke-width:1.7}
 .veil{position:absolute;inset:0;background:rgba(47,59,39,.35);opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .veil.on{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:26px 26px 0 0;padding:10px 20px 24px;transform:translateY(105%);transition:transform .3s;z-index:21;max-height:92%;overflow-y:auto}
-.sheet.on{transform:none}
+.sheet{visibility:hidden;transition:transform .3s,visibility 0s .3s}.sheet.on{transform:none;visibility:visible;transition:transform .3s,visibility 0s}
 .grab{width:42px;height:4px;border-radius:4px;background:var(--linen);margin:0 auto 12px;opacity:.7}
 .sheet h3{font-size:18px;font-weight:600;color:var(--g1);margin-bottom:12px}
 .sheet input.f,.sheet textarea{width:100%;border:1px solid var(--line);background:#FFFCF6;border-radius:16px;padding:12px 14px;outline:none;font-size:15px;margin-bottom:10px;line-height:1.9}
@@ -146,6 +146,31 @@ nav .ni.on svg{stroke-width:1.7}
 .ph-s .big .em{width:44px;height:44px}.ph-s .big{width:90px;height:90px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-size:40px}
 .ph-s h2{font-size:21px;font-weight:600;color:var(--g1)}
 .ph-s p{font-size:14.5px;color:var(--ink2);line-height:1.9;max-width:280px}
+
+/* profile */
+.avbtn{padding:0;overflow:hidden;border-color:var(--g2)}
+.avbtn span{width:100%;height:100%;display:grid;place-items:center;font-size:16px;font-weight:600;color:#fff;background:var(--g1)}
+.pback{display:flex;align-items:center;gap:6px;padding:14px 18px 0}
+.pback svg{width:20px;height:20px;stroke:var(--g1);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transform:none}
+.pcard{margin:10px 16px 6px;padding:22px 18px 18px;background:#FFFCF6;border:1px solid var(--line);border-radius:24px;text-align:center}
+.bigav{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-size:40px;font-weight:600;border:3px solid var(--cream);box-shadow:0 0 0 1.5px var(--g2)}
+.pname{font-size:21px;font-weight:600;color:var(--g1)}
+.pname small{display:block;font-size:12.5px;color:var(--ink2);font-weight:400;margin-top:2px}
+.pbio{font-size:13.5px;color:var(--ink2);line-height:1.9;margin-top:8px;padding:0 6px}
+.ph{cursor:pointer}
+.pstats{display:flex;justify-content:center;gap:28px;margin-top:14px}
+.pstats div{font-size:12px;color:var(--ink2)}.pstats b{display:block;font-size:18px;color:var(--g1);font-weight:600}
+.sec{padding:18px 20px 6px;font-size:15px;font-weight:600;color:var(--ink2)}
+.bgrid{display:flex;flex-wrap:wrap;gap:10px;padding:4px 16px}
+.bd{width:calc(25% - 8px);min-width:74px;flex:1;padding:12px 4px 9px;text-align:center;border:1px solid var(--line);border-radius:18px;background:#FFFCF6;font-size:11.5px;color:var(--ink2)}
+.bd .em{width:30px;height:30px;display:block;margin:0 auto 5px}
+.bd.lock{opacity:.4;filter:grayscale(.6)}
+.setrow{margin:6px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#FFFCF6;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 32px);font-size:14.5px}
+.setrow svg{width:18px;height:18px;stroke:var(--gb);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.swatches{display:flex;gap:12px;justify-content:center;margin:4px 0 14px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--cream)}
+.sw.on{box-shadow:0 0 0 2px var(--ink2)}
+.pempty{padding:18px;text-align:center;color:var(--ink2);font-size:14px;line-height:1.9}
 .toast{position:absolute;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:13.5px;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:.95;transform:translate(-50%,0)}
 </style>
@@ -157,6 +182,7 @@ nav .ni.on svg{stroke-width:1.7}
     <div class="top">
       <div class="brand"><div class="wordmark">هتّان</div><div class="tag">مِداد الكُتّاب</div></div>
       <div style="display:flex;gap:8px">
+        <button class="iconbtn avbtn" id="meBtn" aria-label="حسابي"><span id="meBtnAv"></span></button>
         <button class="iconbtn" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
         <button class="iconbtn" aria-label="إشعارات"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/></svg></button>
       </div>
@@ -168,6 +194,26 @@ nav .ni.on svg{stroke-width:1.7}
         <button class="btn" id="join">شارِك</button>
       </div>
       <div id="feed"></div>
+    </div>
+  </section>
+  <!-- PROFILE -->
+  <section class="screen" id="s-me">
+    <div class="pback"><button class="iconbtn" id="meBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span id="meTitle" style="font-size:19px;font-weight:600;color:var(--g1)">حسابي</span></div>
+    <div class="scroll">
+      <div class="pcard">
+        <div class="bigav" id="meAv"></div>
+        <div class="pname" id="meName"></div><div class="pbio" id="meBio"></div>
+        <div class="pstats"><div><b id="stPosts">٠</b>نصوص</div><div><b id="stLikes">٠</b>إعجابات</div><div><b id="stBadges">١</b>أوسمة</div></div>
+        <button class="btn" id="meEdit" style="margin-top:16px">تعديل الحساب</button>
+      </div>
+      <div class="sec" id="bdSec">أوسمتي</div>
+      <div class="bgrid" id="meBadges"></div>
+      <div class="sec" id="psSec">كتاباتي</div>
+      <div id="mePosts"></div>
+      <div class="sec" id="setSec">الإعدادات</div>
+      <div id="setBox"><button class="setrow" id="setChats"><span>الدردشات</span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="setrow" id="setEdit"><span>اسمي ولون صورتي</span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+      <div style="height:20px"></div>
     </div>
   </section>
   <!-- CHATS -->
@@ -218,6 +264,13 @@ nav .ni.on svg{stroke-width:1.7}
     <textarea id="cbody" placeholder="ما الذي يدور في خاطركِ؟"></textarea>
     <div class="chips" id="cchips"></div>
     <div class="row"><button class="ghost" id="ccancel">إلغاء</button><button class="gold" id="cpost">انشري</button></div>
+  </div>
+  <div class="sheet" id="psheet">
+    <div class="grab"></div>
+    <h3>تعديل الحساب</h3>
+    <input class="f" id="pname" maxlength="24" placeholder="اسمكِ">
+    <div class="swatches" id="pswatch"></div>
+    <div class="row"><button class="ghost" id="pcancel">إلغاء</button><button class="gold" id="psave">احفظي</button></div>
   </div>
   <div class="toast" id="toast"></div>
 </div>
@@ -272,6 +325,7 @@ const save=()=>store.set('posts',posts.map(({open,...r})=>r));
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=+b.dataset.i;renderTabs();renderFeed()};
 $('#feed').onclick=e=>{
   const art=e.target.closest('.post');if(!art||!art.dataset.id)return;const p=posts.find(x=>x.id==art.dataset.id);
+  if(e.target.closest('.ph')){openProf(p.mine?null:p.au);return}
   if(e.target.closest('.like')){p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderFeed()}
   else if(e.target.closest('.cmt')){p.open=!p.open;renderFeed()}
   else if(e.target.closest('.share')){toast('تم نسخ رابط النص')}
@@ -286,11 +340,11 @@ function closeSheet(){$('#veil').classList.remove('on');$('#sheet').classList.re
 function renderChips(){const l=CT.includes(tagSel)?CT:[...CT,tagSel];$('#cchips').innerHTML=l.map(t=>`<button class="chip ${t==tagSel?'on':''}" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}
 $('#cchips').onclick=e=>{const c=e.target.closest('.chip');if(c){tagSel=c.dataset.t;renderChips()}};
 $('#write').onclick=()=>openSheet('');
-$('#ccancel').onclick=$('#veil').onclick=closeSheet;
+$('#ccancel').onclick=closeSheet;$('#veil').onclick=()=>{closeSheet();closePEdit()};
 $('#cpost').onclick=()=>{
   const x=$('#cbody').value.trim();if(!x){toast('اكتبي نصًّا أولًا');return}
-  posts.unshift({id:Date.now(),au:'هتّان (أنتِ)',b:'pen',t:'الآن',ti:$('#ctitle').value.trim(),x,tags:[tagSel],likes:0,liked:false,cm:[],mine:true});
-  save();closeSheet();go('home');tab=0;renderTabs();renderFeed();$('#feedScroll').scrollTo({top:0,behavior:'smooth'});toast('تم نشر نصّكِ');
+  posts.unshift({id:Date.now(),au:prof.name+' (أنتِ)',b:'pen',t:'الآن',ti:$('#ctitle').value.trim(),x,tags:[tagSel],likes:0,liked:false,cm:[],mine:true});
+  save();closeSheet();go('home');tab=0;renderTabs();renderFeed();$('#feedScroll').scrollTo({top:0,behavior:'smooth'});toast('تم نشر نصّكِ');renderMe();
 };
 
 /* nav */
@@ -347,6 +401,48 @@ $('#minput').onkeydown=e=>{if(e.key=='Enter')sendM()};
 $('#msend').onclick=()=>{if($('#minput').value.trim())sendM();else toast('اضغطي مطوّلًا للتسجيل (قريبًا)')};
 $('#wall').onclick=e=>{const p=e.target.closest('.play');if(p){const w=p.parentElement.querySelectorAll('.wave i');let i=0;const iv=setInterval(()=>{w.forEach((x,j)=>x.classList.toggle('p',j<=i));if(++i>=w.length){clearInterval(iv)}},120)}};
 
+
+/* profile */
+const prof=Object.assign({name:'هتّان',color:'#6B8C44'},store.get('profile',{}));
+let pcolor=prof.color;
+const MYB=[['pen','كاتبة','أول نص'],['fire','متألّقة','٣ نصوص'],['book','قارئة','قريبًا'],['star','نجمة','٥ نصوص'],['crown','مبدعة','قريبًا'],['spark','ملهِمة','قريبًا'],['glit','موهوبة','قريبًا']];
+const BIOS={'ليلى الأنصاري':'أكتبُ للمطر والياسمين، وأحنّ دائمًا إلى غرناطة.','سلمى الحسيني':'خواطرُ صغيرة عن الصمت والناس والأشياء التي لا تُقال.','مريم القاسم':'ابنةُ الفجر. أكتبُ حين يهدأ العالم.','جُمانة الشريف':'كاتبةُ روايات، وجدّتي أولُ من حكى لي الحكايات.','هدى المنشاوي':'هايكو وورقٌ أخضر وقلبٌ يحبّ الطبيعة.'};
+const ROLES={pen:'كاتبة',fire:'متألّقة',book:'قارئة',star:'نجمة',crown:'مبدعة',spark:'ملهِمة',glit:'موهوبة'};
+let viewing=null;
+function renderMe(){
+  const own=viewing===null;
+  const list=own?posts.filter(p=>p.mine):posts.filter(p=>p.au==viewing);
+  const n=list.length,lk=list.reduce((a,p)=>a+p.likes,0);
+  const earned={pen:n>=1||own,fire:n>=3,star:n>=5};
+  $('#meBtnAv').textContent=prof.name[0];$('#meBtnAv').style.background=prof.color;
+  let name=own?prof.name:viewing,color=own?prof.color:COLORS[Math.max(0,posts.findIndex(p=>p.au==viewing))%5];
+  let first=list[0],role=own?'كاتبة في هتّان':'';
+  if(!own){const b=first&&first.b;role=b?em(E[BADGES[b][0]])+' '+ROLES[b]:'كاتبة في هتّان';earned[b]=true}
+  $('#meAv').textContent=name[0];$('#meAv').style.background=color;
+  $('#meName').innerHTML=esc(name)+'<small>'+role+'</small>';
+  $('#meBio').textContent=own?'':(BIOS[viewing]||'');$('#meBio').style.display=own?'none':'block';
+  $('#meTitle').textContent=own?'حسابي':'الحساب';
+  $('#meEdit').style.display=own?'':'none';$('#setSec').style.display=$('#setBox').style.display=own?'':'none';
+  $('#stPosts').textContent=ar(n);$('#stLikes').textContent=ar(lk);
+  const bl=MYB.filter(b=>earned[b[0]]);
+  $('#stBadges').textContent=ar(bl.length);
+  const shown=own?MYB:bl;
+  $('#meBadges').innerHTML=shown.map(b=>`<div class="bd ${earned[b[0]]?'':'lock'}">${em(E[b[0]])}<b style="font-weight:600;color:var(--ink)">${b[1]}</b><br>${earned[b[0]]?'حصلتِ عليه':b[2]}</div>`).join('').replace(/حصلتِ عليه/g,own?'حصلتِ عليه':'حصلت عليه');
+  $('#bdSec').textContent=own?'أوسمتي':'الأوسمة';$('#psSec').textContent=own?'كتاباتي':'الكتابات';
+  $('#mePosts').innerHTML=n?list.map(p=>`<article class="post">${p.ti?`<div class="ptitle" style="margin-top:2px">${esc(p.ti)}</div>`:''}<div class="pbody">${esc(p.x)}</div><div class="tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div><div class="acts"><span class="act">${em(E.like)}<span>${ar(p.likes)}</span></span><span class="act">${em(E.cmt)}<span>${ar(p.cm.length)}</span></span></div></article>`).join(''):`<div class="pempty">${own?`لسه ما نشرتِ حاجة. دوسي على ${em(E.write)} واكتبي أول نص.`:'لا توجد نصوص بعد.'}</div>`;
+}
+function openProf(a){viewing=a||null;const s=$('#s-me');$$('.screen').forEach(e=>e.classList.toggle('on',e===s));$$('#nav .ni').forEach(b=>b.classList.remove('on'));$('#msgr').classList.remove('on');renderMe();$('#s-me .scroll').scrollTop=0}
+function openPEdit(){$('#pname').value=prof.name;pcolor=prof.color;renderSw();$('#veil').classList.add('on');$('#psheet').classList.add('on')}
+function closePEdit(){$('#veil').classList.remove('on');$('#psheet').classList.remove('on');document.activeElement.blur()}
+function renderSw(){$('#pswatch').innerHTML=COLORS.map(c=>`<button class="sw ${c==pcolor?'on':''}" data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join('')}
+$('#pswatch').onclick=e=>{const b=e.target.closest('.sw');if(b){pcolor=b.dataset.c;renderSw()}};
+$('#meBtn').onclick=()=>openProf();
+$('#meBack').onclick=()=>go('home');
+$('#meEdit').onclick=$('#setEdit').onclick=openPEdit;
+$('#setChats').onclick=()=>go('chats');
+$('#pcancel').onclick=closePEdit;
+$('#psave').onclick=()=>{const v=$('#pname').value.trim();if(!v){toast('اكتبي اسمًا');return}prof.name=v;prof.color=pcolor;store.set('profile',prof);closePEdit();renderMe();toast('تم حفظ حسابكِ')};
+renderMe();
 renderTabs();renderFeed();renderChats();updMic();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
